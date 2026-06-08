@@ -1,7 +1,7 @@
 # Test Report — MIPS PWM Motor Controller
 
-All results below were produced by `make` (Icarus Verilog 12.0) and rendered from the
-resulting `wave.vcd` with `tools/plot_waveform.py`.
+All results below were produced by `make` (Icarus Verilog 12.0), inspected in GTKWave,
+and captured as waveform screenshots from `wave.vcd`.
 
 ## 1. Motor profile verification
 
@@ -22,10 +22,8 @@ Annotated regions (top to bottom: `switches`, `pwm_duty`, `pwm_enable`, `pwm_out
 | 95 – 120         | 0xFF     | 255      | ~100% high              |
 | 120 – 140        | 0x00     | 0        | low again               |
 
-The four required distinct duty levels are shown clearly in the per-duty zoom (≈3 PWM
-periods each); the high-time fraction visibly grows with the switch value:
-
-![pwm_out pulse-width zoom](pwm_zoom.png)
+The required distinct duty levels are visible in this waveform screenshot; the high-time
+fraction of `pwm_out` visibly grows as the switch value increases.
 
 **How the assembly produces this pattern:** after enabling the PWM once (`sw $t0,0x9C`),
 the program loops on `lw $t1,0x90` / `sw $t1,0x98`, i.e. it reads the switch input and
@@ -65,6 +63,5 @@ waveform are clean single-step duty changes, confirming no partial or glitched u
 
 ```bash
 make                       # compile + simulate -> wave.vcd
-python tools/plot_waveform.py   # regenerate docs/*.png from wave.vcd
-make wave                  # or inspect interactively in GTKWave
+make wave                  # inspect and capture in GTKWave
 ```

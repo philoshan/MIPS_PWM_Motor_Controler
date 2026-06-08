@@ -1,17 +1,17 @@
 # MIPS PWM Motor Controller
 
-A 5-stage pipelined MIPS CPU that drives a PWM peripheral through Memory-Mapped I/O, running an assembly program that turns an external `switches` input into a live motor-speed (duty-cycle) command.
+## 1. Project title and one-sentence description
 
----
+**MIPS PWM Motor Controller** — A 5-stage pipelined MIPS CPU that drives a PWM peripheral through Memory-Mapped I/O, running an assembly program that turns an external `switches` input into a live motor-speed (duty-cycle) command.
 
-## 1. System block diagram
+## 2. System block diagram
 
 ```
  ┌─────────────┐      ┌──────────────────┐      ┌─────────────────────┐
  │  MIPS CPU   │      │   data_memory    │      │   pwm_controller    │
  │ (5-stage    │ sw   │   (MMIO bridge)  │ duty │ 8-bit counter +     │
  │  pipeline)  ├─────►│  0x98 -> duty    ├─────►│ comparator          ├──► pwm_out
- │             │ lw   │  0x9C -> enable  │ en   │ pwm_out =           │
+ │             │ lw   │  0x9C -> en      │ en   │ pwm_out =           │
  │  memfile.dat│◄─────┤  0x90 <- switches│      │  (counter < duty)   │
  └─────────────┘      └────────▲─────────┘      └─────────────────────┘
                                │
@@ -21,7 +21,7 @@ A 5-stage pipelined MIPS CPU that drives a PWM peripheral through Memory-Mapped 
 The CPU executes ordinary `lw` / `sw` instructions. The `data_memory` module decodes
 special addresses to peripheral registers; everything else is normal RAM.
 
-## 2. MMIO address map
+## 3. MMIO address map
 
 | Address  | Device     | Direction  | Notes                       |
 |----------|------------|------------|-----------------------------|
@@ -30,7 +30,7 @@ special addresses to peripheral registers; everything else is normal RAM.
 | `0x0098` | PWM duty   | write-only | 8-bit duty cycle (0-255)    |
 | `0x009C` | PWM enable | write-only | 1-bit on/off                |
 
-## 3. How to build and run
+## 4. How to build and run
 
 Requires [Icarus Verilog](http://iverilog.icarus.com/) (`iverilog`, `vvp`) and
 [GTKWave](https://gtkwave.sourceforge.net/).
@@ -42,7 +42,7 @@ gtkwave wave.vcd  # (equivalent, opens the dump directly)
 make clean      # remove sim.out and wave.vcd
 ```
 
-## 4. What you'll see
+## 5. What you'll see
 
 The testbench drives `switches` through `0x00 -> 0x40 -> 0x80 -> 0xC0 -> 0xFF -> 0x00`.
 The program (Option B) continuously reads `switches` and writes that value to the PWM
@@ -59,9 +59,7 @@ duty register. As a result:
 
 ![Full profile](docs/waveform_profile.png)
 
-![pwm_out zoom](docs/pwm_zoom.png)
-
-## 5. File layout
+## 6. File layout
 
 ```
 MIPS_PWM_Motor_Controler/
@@ -82,10 +80,10 @@ MIPS_PWM_Motor_Controler/
 ├── instruction_memory.v  # instruction ROM (loads memfile.dat)
 ├── reg_file.v            # 32x32 register file
 ├── tools/
-│   └── plot_waveform.py  # renders wave.vcd to docs/*.png
+│   ├── wave.gtkw            # preloaded GTKWave signal list
+│   └── export_waveform.tcl  # optional GTKWave helper script
 └── docs/
     ├── design_report.md      # Document 2
     ├── test_report.md        # Document 3
-    ├── waveform_profile.png  # chosen motor profile
-    └── pwm_zoom.png          # per-duty pulse-width zoom
+    └── waveform_profile.png  # chosen motor profile
 ```

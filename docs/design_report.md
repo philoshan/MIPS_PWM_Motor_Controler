@@ -63,12 +63,12 @@ keeping the load latency at a single cycle.
 
 `pwm_controller.v` is the classic counter + comparator:
 
-- An 8-bit counter increments every clock while `enable=1`, wrapping `255 -> 0`.
-- The comparator drives `pwm_out = (counter < duty_cycle)`.
+- An 8-bit counter increments every clock while `en=1`, wrapping `255 -> 0`.
+- The comparator drives `pwm_out = (counter < duty)`.
 
-So during each 256-clock period the output is high for exactly `duty_cycle` clocks, i.e. the
-high-time fraction is `duty_cycle / 256`. Duty `64` ≈ 25%, `128` ≈ 50%, `192` ≈ 75%, `255`
-≈ 100%. When `enable=0` the counter is held at 0 and `pwm_out` is forced low.
+So during each 256-clock period the output is high for exactly `duty` clocks, i.e. the
+high-time fraction is `duty / 256`. Duty `64` ≈ 25%, `128` ≈ 50%, `192` ≈ 75%, `255`
+≈ 100%. When `en=0` the counter is held at 0 and `pwm_out` is forced low.
 
 **Frequency:** one full period is `256 × T_clk`. With the testbench's 10 ns clock
 (100 MHz), `T_period = 256 × 10 ns = 2.56 µs`, so `f_pwm ≈ 390.6 kHz`.

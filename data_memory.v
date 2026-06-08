@@ -49,8 +49,8 @@ module data_memory (
     pwm_controller u_pwm (
         .clk(clk),
         .rst_n(rst_n),
-        .enable(pwm_en),
-        .duty_cycle(pwm_duty),
+        .en(pwm_en),
+        .duty(pwm_duty),
         .pwm_out(pwm_out)
     );
 
