@@ -1,0 +1,22 @@
+[*]
+[*] GTKWave Analyzer v3 save file
+[dumpfile]
+wave.vcd
+[savefile]
+[dumpfile_mtime]
+0
+[dumpfile_size]
+0
+[treeopen] mips_tb
+[sst_width]
+250
+[signals_width]
+600
+[sst_expanded]
+1
+[*]
+[mips_tb]
+switches[7:0]
+pwm_duty_out[7:0]
+pwm_en_out
+pwm_out

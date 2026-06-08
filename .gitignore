@@ -1,0 +1,8 @@
+# Simulation artifacts
+sim.out
+*.out
+*.vcd
+
+# Python
+__pycache__/
+*.pyc
